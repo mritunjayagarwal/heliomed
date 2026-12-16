@@ -3,7 +3,8 @@
 import aboutImage from './about-image.webp'
 import heroBg from './hero-bg.webp'
 import logo from './logo.png'
-import rangeImage from './range-image.webp'
+import partner3Carbon from './partners/3carbon.jpg'
+import partnerRedpine from './partners/redpine.png'
 
 // Product images are keyed by product id: products/<product-id>.webp
 const productImages = Object.fromEntries(
@@ -17,5 +18,6 @@ export const images = {
   logo,
   heroBg,
   aboutImage,
-  rangeImage,
+  partner3Carbon,
+  partnerRedpine,
 }

@@ -1,0 +1,71 @@
+.partners {
+  padding-block: 4.5rem;
+  background: var(--color-cream-100);
+}
+
+.title {
+  padding-inline: var(--gutter);
+  font-family: var(--font-serif);
+  font-size: var(--text-display-md);
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.viewport {
+  margin-top: 2.5rem;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: slide 60s linear infinite;
+}
+
+.viewport:hover .track {
+  animation-play-state: paused;
+}
+
+/* Margin rather than gap: each item carries its own spacing, so -50% lands exactly on a repeat */
+.item {
+  flex-shrink: 0;
+  margin-right: clamp(3rem, 7vw, 6rem);
+}
+
+.item img {
+  max-width: none;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 560px) {
+  .partners {
+    padding-block: 3.5rem;
+  }
+}
+
+/* No motion: show each partner once, centred */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem 4rem;
+    width: auto;
+    padding-inline: var(--gutter);
+    animation: none;
+  }
+
+  .item {
+    margin-right: 0;
+  }
+
+  .item[aria-hidden] {
+    display: none;
+  }
+}
