@@ -4,7 +4,7 @@ import { AppLink } from '@/components/ui/AppLink/AppLink'
 import { Eyebrow } from '@/components/ui/Eyebrow/Eyebrow'
 import { footerLinks, legalLinks } from '@/data/navigation'
 import { services } from '@/data/services'
-import { site } from '@/data/site'
+import { phoneLink, site } from '@/data/site'
 import styles from './Footer.module.css'
 
 const year = new Date().getFullYear()
@@ -73,7 +73,7 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href={site.phoneHref} className={`${styles.link} ${styles.contactItem}`}>
+                <a {...phoneLink} className={`${styles.link} ${styles.contactItem}`}>
                   <PhoneIcon className={styles.icon} />
                   {site.phone}
                 </a>

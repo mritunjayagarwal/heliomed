@@ -1,0 +1,24 @@
+.button {
+  position: fixed;
+  right: calc(1.25rem + env(safe-area-inset-right));
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: var(--color-white);
+  background: #25d366;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transition: transform var(--duration) var(--ease);
+}
+
+.button:hover {
+  transform: scale(1.06);
+}
+
+.button svg {
+  width: 30px;
+  height: 30px;
+}

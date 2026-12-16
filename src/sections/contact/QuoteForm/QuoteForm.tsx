@@ -1,10 +1,11 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+import { PhoneIcon, WhatsAppIcon } from '@/components/icons'
 import { Button } from '@/components/ui/Button/Button'
 import { ChipGroup } from '@/components/ui/form/ChipGroup'
 import { TextArea } from '@/components/ui/form/TextArea'
 import { TextField } from '@/components/ui/form/TextField'
 import { deviceOptions } from '@/data/quoteForm'
-import { site } from '@/data/site'
+import { isPhone, phoneLink, site } from '@/data/site'
 import { sendEnquiry, type Enquiry } from '@/services/enquiry'
 import styles from './QuoteForm.module.css'
 
@@ -67,6 +68,10 @@ export function QuoteForm() {
       <p className={styles.note}>
         Fields marked <span className={styles.star}>*</span> are required.
       </p>
+      <Button {...phoneLink} variant="outlineInk" size="sm" className={styles.call}>
+        {isPhone ? <PhoneIcon /> : <WhatsAppIcon />}
+        {isPhone ? 'Call' : 'WhatsApp'} {site.phone}
+      </Button>
 
       <form ref={formRef} className={styles.grid} onSubmit={handleSubmit} noValidate>
         <TextField label="Full name" name="name" autoComplete="name" required value={values.name} onChange={update('name')} error={errors.name} />

@@ -6,7 +6,7 @@ import { AppLink } from '@/components/ui/AppLink/AppLink'
 import { Button } from '@/components/ui/Button/Button'
 import { SearchInput } from '@/components/ui/SearchInput/SearchInput'
 import { navItems, quoteHref } from '@/data/navigation'
-import { site } from '@/data/site'
+import { phoneLink, site } from '@/data/site'
 import { NavDropdown } from './NavDropdown'
 import styles from './Navbar.module.css'
 
@@ -47,7 +47,7 @@ export function Navbar() {
               </a>
             </li>
             <li>
-              <a href={site.phoneHref}>
+              <a {...phoneLink}>
                 <PhoneIcon />
                 {site.phone}
               </a>

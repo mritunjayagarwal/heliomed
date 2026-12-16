@@ -17,6 +17,15 @@
   color: var(--color-ink-muted);
 }
 
+.call {
+  margin-top: 1.25rem;
+}
+
+.call svg {
+  width: 16px;
+  height: 16px;
+}
+
 .star {
   color: var(--color-gold-500);
 }
@@ -62,6 +71,10 @@
   .grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
+  }
+
+  .call {
+    width: 100%;
   }
 
   .footer {
