@@ -3,6 +3,7 @@
     {
       "id": "endourology",
       "name": "Endourology & PCNL",
+      "comingSoon": false,
       "subcategories": [
         {
           "shortName": "Flexible ureteroscopes",
@@ -109,6 +110,7 @@
     {
       "id": "continence-care",
       "name": "Continence Care",
+      "comingSoon": true,
       "subcategories": [
         {
           "shortName": null,
@@ -198,6 +200,7 @@
     {
       "id": "surgical-innovation",
       "name": "Surgical Innovation",
+      "comingSoon": true,
       "subcategories": [
         {
           "shortName": null,
@@ -287,6 +290,7 @@
     {
       "id": "ot-imaging",
       "name": "OT Imaging",
+      "comingSoon": false,
       "subcategories": [
         {
           "shortName": null,

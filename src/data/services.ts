@@ -1,11 +1,14 @@
+import { isCategoryOpen } from './catalog'
+
 export interface Service {
   id: string
   title: string
   description: string
   href: string
+  comingSoon: boolean
 }
 
-export const services: Service[] = [
+const items: Omit<Service, 'comingSoon'>[] = [
   {
     id: 'endourology',
     title: 'Endourology & PCNL',
@@ -35,3 +38,5 @@ export const services: Service[] = [
     href: '/products/ot-imaging',
   },
 ]
+
+export const services: Service[] = items.map((item) => ({ ...item, comingSoon: !isCategoryOpen(item.id) }))

@@ -8,11 +8,13 @@ import { Listing } from '@/sections/products/Listing/Listing'
 
 const PAGE_SIZE = 12
 
-const categoryNames = new Map(categories.map((c) => [c.id, c.name]))
+const openCategories = categories.filter((c) => !c.comingSoon)
+const categoryNames = new Map(openCategories.map((c) => [c.id, c.name]))
 
 export function ProductsPage() {
   const [params, setParams] = useSearchParams()
-  const category = params.get('category') ?? ''
+  const categoryParam = params.get('category') ?? ''
+  const category = categoryNames.has(categoryParam) ? categoryParam : ''
   const query = params.get('q') ?? ''
   const sort = params.get('sort') ?? 'featured'
   const page = Math.max(1, Number(params.get('page')) || 1)
@@ -58,7 +60,7 @@ export function ProductsPage() {
         lead="The complete HelioMed range across endourology, continence care, surgical innovation and OT imaging."
         action={
           <Filters
-            categories={categories.map((c) => ({
+            categories={openCategories.map((c) => ({
               id: c.id,
               name: c.name,
               count: products.filter((p) => p.categoryId === c.id).length,

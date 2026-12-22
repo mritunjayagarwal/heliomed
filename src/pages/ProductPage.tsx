@@ -11,7 +11,7 @@ export function ProductPage() {
   const category = categories.find((c) => c.id === categoryId)
   const product = products.find((p) => p.id === productId && p.categoryId === categoryId)
 
-  if (!category) return <Navigate to="/" replace />
+  if (!category || category.comingSoon) return <Navigate to="/" replace />
   if (!product) return <Navigate to={`/products/${category.id}`} replace />
 
   return (

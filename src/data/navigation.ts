@@ -3,7 +3,7 @@ import { services } from './services'
 export interface NavItem {
   label: string
   href: string
-  children?: { label: string; href: string }[]
+  children?: { label: string; href: string; comingSoon?: boolean }[]
 }
 
 export const navItems: NavItem[] = [
@@ -13,8 +13,7 @@ export const navItems: NavItem[] = [
     href: '/products',
     children: [
       { label: 'All products', href: '/products' },
-      { label: 'All categories', href: '/categories' },
-      ...services.map(({ title, href }) => ({ label: title, href })),
+      ...services.map(({ title, href, comingSoon }) => ({ label: title, href, comingSoon })),
     ],
   },
   { label: 'About', href: '/#about' },

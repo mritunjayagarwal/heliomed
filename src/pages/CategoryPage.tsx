@@ -12,7 +12,7 @@ export function CategoryPage() {
   const { id } = useParams()
   const category = categories.find((c) => c.id === id)
 
-  if (!category) return <Navigate to="/" replace />
+  if (!category || category.comingSoon) return <Navigate to="/" replace />
 
   return (
     <>

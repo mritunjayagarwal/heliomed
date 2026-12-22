@@ -38,9 +38,13 @@ export function Footer() {
             <ul className={styles.links}>
               {services.map((service) => (
                 <li key={service.id}>
-                  <AppLink href={service.href} className={styles.link}>
-                    {service.title}
-                  </AppLink>
+                  {service.comingSoon ? (
+                    <span>{service.title} (coming soon)</span>
+                  ) : (
+                    <AppLink href={service.href} className={styles.link}>
+                      {service.title}
+                    </AppLink>
+                  )}
                 </li>
               ))}
             </ul>

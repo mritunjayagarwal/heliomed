@@ -32,6 +32,7 @@ export function CategoriesPage() {
           id={category.id}
           index={i}
           name={category.name}
+          comingSoon={category.comingSoon}
           {...category.overview}
           featured={products
             .filter((p) => p.categoryId === category.id)

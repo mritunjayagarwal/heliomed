@@ -48,9 +48,16 @@ export function NavDropdown({ label, items }: NavDropdownProps) {
       <ul id={menuId} className={styles.menu} data-open={open}>
         {items.map((item) => (
           <li key={item.href}>
-            <AppLink href={item.href} className={styles.item} onClick={() => setOpen(false)}>
-              {item.label}
-            </AppLink>
+            {item.comingSoon ? (
+              <span className={`${styles.item} ${styles.disabled}`}>
+                {item.label}
+                <span className={styles.soon}>Coming soon</span>
+              </span>
+            ) : (
+              <AppLink href={item.href} className={styles.item} onClick={() => setOpen(false)}>
+                {item.label}
+              </AppLink>
+            )}
           </li>
         ))}
       </ul>

@@ -45,7 +45,7 @@
   position: absolute;
   top: calc(100% + 1.4rem);
   left: -1rem;
-  min-width: 260px;
+  min-width: 300px;
   padding: 0.5rem 0;
   background: var(--color-cream-50);
   border: 1px solid var(--color-border-gold);
@@ -78,7 +78,21 @@
     border-color var(--duration) var(--ease);
 }
 
-.item:hover {
+.disabled {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--color-ink-muted);
+  cursor: default;
+}
+
+.soon {
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.item:not(.disabled):hover {
   background: rgba(194, 155, 82, 0.08);
   border-left-color: var(--color-gold-500);
 }

@@ -51,7 +51,12 @@ export interface Product {
 export type Category = (typeof categories)[number]
 export type Subcategory = Category['subcategories'][number]
 
-export const products = (rawProducts as Product[]).toSorted((a, b) => a.order - b.order)
+/** Set comingSoon on a category in categories.json to block its links, pages and products site-wide. */
+export const isCategoryOpen = (id: string) => categories.some((c) => c.id === id && !c.comingSoon)
+
+export const products = (rawProducts as Product[])
+  .filter((p) => isCategoryOpen(p.categoryId))
+  .toSorted((a, b) => a.order - b.order)
 export { categories }
 
 const subcategories = categories.flatMap((c) => c.subcategories)

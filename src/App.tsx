@@ -1,6 +1,5 @@
-import { Route, Routes } from 'react-router'
+import { Navigate, Route, Routes } from 'react-router'
 import { Layout } from '@/components/layout/Layout/Layout'
-import { CategoriesPage } from '@/pages/CategoriesPage'
 import { CategoryPage } from '@/pages/CategoryPage'
 import { EndourologyPage } from '@/pages/EndourologyPage'
 import { ContactPage } from '@/pages/ContactPage'
@@ -14,7 +13,8 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="contact" element={<ContactPage />} />
-        <Route path="categories" element={<CategoriesPage />} />
+        {/* Blocked for now: swap back to <CategoriesPage /> to restore it. */}
+        <Route path="categories" element={<Navigate to="/products" replace />} />
         <Route path="products" element={<ProductsPage />} />
         <Route path="products/endourology" element={<EndourologyPage />} />
         <Route path="products/:id" element={<CategoryPage />} />

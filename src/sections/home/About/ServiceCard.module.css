@@ -30,6 +30,23 @@
   transition: transform var(--duration) var(--ease);
 }
 
+.disabled {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+.soon {
+  padding: 0.15rem 0.5rem;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-gold-500);
+  border: 1px solid var(--color-gold-500);
+  border-radius: var(--radius-sm);
+}
+
 .link:hover {
   color: var(--color-gold-400);
 }

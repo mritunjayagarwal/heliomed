@@ -9,6 +9,7 @@ interface CategoryBlockProps {
   id: string
   index: number
   name: string
+  comingSoon: boolean
   description: string
   highlights: string[]
   image: { key: string | null; alt: string }
@@ -16,7 +17,16 @@ interface CategoryBlockProps {
 }
 
 // Even blocks are navy with the image on the right; odd blocks are cream with the image on the left.
-export function CategoryBlock({ id, index, name, description, highlights, image, featured }: CategoryBlockProps) {
+export function CategoryBlock({
+  id,
+  index,
+  name,
+  comingSoon,
+  description,
+  highlights,
+  image,
+  featured,
+}: CategoryBlockProps) {
   const tone = index % 2 === 0 ? 'dark' : 'light'
   const src = image.key ? images[image.key as keyof typeof images] : undefined
 
@@ -39,23 +49,29 @@ export function CategoryBlock({ id, index, name, description, highlights, image,
             ))}
           </ul>
 
-          <div className={styles.featured}>
-            <p className={styles.featuredLabel}>Featured products</p>
-            <ul className={styles.products}>
-              {featured.map((product) => (
-                <li key={product.href}>
-                  <AppLink href={product.href} className={styles.product}>
-                    {product.name}
-                  </AppLink>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {comingSoon ? (
+            <p className={styles.soon}>Coming soon</p>
+          ) : (
+            <>
+              <div className={styles.featured}>
+                <p className={styles.featuredLabel}>Featured products</p>
+                <ul className={styles.products}>
+                  {featured.map((product) => (
+                    <li key={product.href}>
+                      <AppLink href={product.href} className={styles.product}>
+                        {product.name}
+                      </AppLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-          <Button href={`/products/${id}`} variant={tone === 'dark' ? 'light' : 'primary'} className={styles.cta}>
-            Explore category
-            <ArrowRightIcon width={14} height={14} />
-          </Button>
+              <Button href={`/products/${id}`} variant={tone === 'dark' ? 'light' : 'primary'} className={styles.cta}>
+                Explore category
+                <ArrowRightIcon width={14} height={14} />
+              </Button>
+            </>
+          )}
         </div>
 
         <div className={styles.media}>
