@@ -27,7 +27,7 @@ export function About() {
       </div>
 
       <div className={styles.media}>
-        <img src={images.aboutImage} alt="Technician assembling catheter components" loading="lazy" />
+        <img src={images.aboutImage} alt="Surgeon holding a flexible endoscope in the operating theatre" loading="lazy" />
       </div>
     </section>
   )

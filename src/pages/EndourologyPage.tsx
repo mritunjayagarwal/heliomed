@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { images } from '@/assets/images'
 import { AppLink } from '@/components/ui/AppLink/AppLink'
 import {
   getCategory,
@@ -67,7 +68,6 @@ export function EndourologyPage() {
               </AppLink>
             </div>
           </div>
-          <div className={`${styles.ph} ${styles.heroMedia}`}>Hero image · scope in OT</div>
         </div>
       </section>
 
@@ -235,6 +235,12 @@ export function EndourologyPage() {
       </section>
 
       <section className={`${styles.wrap} ${styles.why}`} aria-label="Why HelioMed">
+        <img
+          className={styles.whyPhoto}
+          src={images.endourologyScope}
+          alt="Gloved hands preparing a flexible scope on a draped theatre table"
+          loading="lazy"
+        />
         <dl className={styles.whyGrid}>
           {category.benefits.items.map((item) => (
             <div key={item.title}>

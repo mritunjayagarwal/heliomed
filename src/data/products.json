@@ -1262,7 +1262,7 @@
       "requires": null,
       "order": 16,
       "image": {
-        "key": null,
+        "key": "venus",
         "alt": "Venus 3D navigation system"
       },
       "title": "Venus 3D",
@@ -1339,7 +1339,7 @@
       "requires": null,
       "order": 17,
       "image": {
-        "key": null,
+        "key": "venus",
         "alt": "Venus fusion ultrasound system"
       },
       "title": "Venus Fusion",

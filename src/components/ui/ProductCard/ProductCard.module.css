@@ -7,6 +7,7 @@
 
 .media {
   aspect-ratio: 4 / 3;
+  min-height: 0;
   background: color-mix(in srgb, var(--color-cream-100), var(--color-gold-500) 8%);
   border-bottom: 1px dashed var(--color-ink-muted);
 }
